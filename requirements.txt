@@ -1,0 +1,10 @@
+Django
+pip
+pytest
+pillow
+Jinja2
+setuptools
+PyMySQL
+django
+pymysql
+cryptography
