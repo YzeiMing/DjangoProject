@@ -3,3 +3,7 @@ my.cnf
 __pycache__/
 *.pyc
 db.sqlite3
+BlogVenv/
+.venv/
+venv/
+*.log
