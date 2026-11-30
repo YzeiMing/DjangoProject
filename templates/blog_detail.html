@@ -20,6 +20,7 @@
     <hr>
     <div class="mt-2">
         <h3>评论({{ blog.comments.all|length }}):</h3>
+        {% if user.is_authenticated %}
         <form action="{% url 'blog:pub_comment' %}" method="POST">
             {% csrf_token %}
             <input type="hidden" name="blog_id" value="{{ blog.id }}">
@@ -30,6 +31,11 @@
                 <button type="submit" class="btn btn-primary">评论</button>
             </div>
         </form>
+        {% else %}
+        <p class="text-body-secondary mt-2">
+            登录后才能评论，<a href="{% url 'blogauth:login' %}">去登录</a>
+        </p>
+        {% endif %}
     </div>
     <div class="mt-2">
         <ul class="list-group list-group-flush">

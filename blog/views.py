@@ -49,6 +49,7 @@ def pub_comment(request):
 
 @require_GET
 def search(request):
-    q = request.GET.get('q')
+    # q 为空或没带参数时返回全部，避免 icontains(None) 直接 500
+    q = (request.GET.get('q') or '').strip()
     blogs = Blog.objects.filter(Q(title__icontains=q) |Q(content__icontains=q)).all()
     return render(request, 'index.html', {'blogs': blogs})
